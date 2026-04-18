@@ -1,0 +1,3080 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shilton Store – Super Store</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet">
+    <style>
+    :root {
+      --blue: #1565C0;
+      --blue-dark: #0D47A1;
+      --blue-light: #1976D2;
+      --blue-pale: #E3F0FF;
+      --blue-mid: #42A5F5;
+      --white: #FFFFFF;
+      --off-white: #F5F9FF;
+      --text-dark: #0a1a2e;
+      --text-mid: #2c4a6e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    nav {
+      background: var(--blue-dark);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      box-shadow: 0 3px 16px rgba(13, 71, 161, 0.35);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      text-decoration: none;
+    }
+
+    .nav-logo .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--white);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-logo .logo-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .nav-logo span {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--white);
+    }
+
+    .nav-logo small {
+      display: block;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--blue-mid);
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.5px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: background .2s, color .2s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.13);
+      color: var(--white);
+    }
+
+    .nav-call {
+      background: var(--white);
+      color: var(--blue-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      border: none;
+      border-radius: 24px;
+      padding: 9px 20px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+    }
+
+    .nav-call:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero {
+      background: var(--blue-dark);
+      min-height: 88vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 80px 8%;
+      gap: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 80% 50%, rgba(25, 118, 210, 0.4) 0%, transparent 60%), radial-gradient(ellipse 40% 40% at 10% 80%, rgba(66, 165, 245, 0.15) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255, 255, 255, 0.07) 1.5px, transparent 1.5px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50px;
+      padding: 6px 16px;
+      margin-bottom: 24px;
+      color: var(--blue-mid);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--blue-mid);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(1.6);
+      }
+    }
+
+    .hero h1 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 span {
+      color: var(--blue-mid);
+      display: block;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 440px;
+      margin-bottom: 36px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--white);
+      color: var(--blue-dark);
+      font-weight: 800;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 32px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .18s, box-shadow .18s;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-radius: 50px;
+      padding: 13px 28px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color .18s, background .18s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--white);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 48px;
+    }
+
+    .stat-num {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 2px;
+    }
+
+    .hero-visual {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 32px;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .store-avatar {
+      width: 52px;
+      height: 52px;
+      background: var(--blue-light);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .hero-card-header h3 {
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .hero-card-header p {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.78rem;
+      margin-bottom: 0;
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .stars {
+      color: #FFC107;
+      font-size: 1rem;
+      letter-spacing: 2px;
+    }
+
+    .rating-text {
+      color: var(--white);
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .rating-sub {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.78rem;
+      margin-left: auto;
+    }
+
+    .info-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 0.85rem;
+    }
+
+    .info-icon {
+      width: 32px;
+      height: 32px;
+      background: rgba(25, 118, 210, 0.35);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+
+    .open-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 203, 137, 0.18);
+      border: 1px solid rgba(56, 203, 137, 0.4);
+      color: #4ade80;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border-radius: 50px;
+      padding: 3px 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-left: 8px;
+    }
+
+    .open-badge .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    .marquee-wrap {
+      background: var(--blue);
+      padding: 12px 0;
+      overflow: hidden;
+    }
+
+    .marquee {
+      display: flex;
+      gap: 48px;
+      animation: scroll 22s linear infinite;
+      width: max-content;
+    }
+
+    .marquee-item {
+      white-space: nowrap;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .marquee-item::before {
+      content: '✦';
+      color: var(--blue-mid);
+    }
+
+    @keyframes scroll {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .section {
+      padding: 90px 8%;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(1.9rem, 3vw, 2.7rem);
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .section-sub {
+      color: var(--text-mid);
+      font-size: 1rem;
+      max-width: 500px;
+      line-height: 1.7;
+      margin-bottom: 50px;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 14px;
+    }
+
+    .cat-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 20px 12px 16px;
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid var(--blue-pale);
+      transition: all .22s;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(21, 101, 192, 0.06);
+    }
+
+    .cat-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--blue-dark);
+      opacity: 0;
+      transition: opacity .22s;
+      border-radius: 14px;
+    }
+
+    .cat-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(21, 101, 192, 0.2);
+    }
+
+    .cat-card:hover::before {
+      opacity: 1;
+    }
+
+    .cat-card:hover .cat-icon-wrap {
+      background: rgba(255, 255, 255, 0.14);
+      position: relative;
+      z-index: 1;
+    }
+
+    .cat-card:hover .cat-icon-wrap svg {
+      stroke: var(--white);
+    }
+
+    .cat-card:hover .cat-icon-wrap svg.cat-filled {
+      fill: var(--white);
+      stroke: none;
+    }
+
+    .cat-card:hover .cat-name {
+      color: var(--white);
+      position: relative;
+      z-index: 1;
+    }
+
+    .cat-icon-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: 13px;
+      background: var(--blue-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 11px;
+      position: relative;
+      z-index: 1;
+      transition: background .22s;
+    }
+
+    .cat-icon-wrap svg {
+      width: 26px;
+      height: 26px;
+      stroke: var(--blue-dark);
+      fill: none;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke .22s, fill .22s;
+    }
+
+    .cat-icon-wrap svg.cat-filled {
+      fill: var(--blue-dark);
+      stroke: none;
+    }
+
+    .cat-name {
+      font-weight: 800;
+      font-size: 0.8rem;
+      color: var(--text-dark);
+      position: relative;
+      z-index: 1;
+      transition: color .22s;
+      line-height: 1.35;
+    }
+
+    .why-section {
+      background: var(--blue-dark);
+      padding: 90px 8%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .why-section::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(66, 165, 245, 0.15), transparent 60%);
+      pointer-events: none;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .feat-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 32px 26px;
+      transition: background .2s, border-color .2s, transform .2s;
+    }
+
+    .feat-card:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-3px);
+    }
+
+    .feat-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--blue-pale);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+
+    .feat-card h4 {
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .feat-card p {
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 0.87rem;
+      line-height: 1.65;
+    }
+
+    .gallery-section {
+      background: var(--off-white);
+      padding: 90px 8%;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 240px 240px;
+      gap: 16px;
+    }
+
+    .gallery-item {
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--blue-pale);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item:first-child {
+      grid-row: 1 / 3;
+    }
+
+    .gallery-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      transition: transform .35s;
+    }
+
+    .gallery-item:hover .gallery-inner {
+      transform: scale(1.05);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13, 71, 161, 0.7) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity .3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-overlay span {
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .info-section {
+      padding: 90px 8%;
+    }
+
+    .info-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .hours-card {
+      background: var(--blue-dark);
+      border-radius: 24px;
+      padding: 36px;
+      color: var(--white);
+    }
+
+    .hours-card h3 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .day-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.88rem;
+    }
+
+    .day-row:last-child {
+      border-bottom: none;
+    }
+
+    .day-row .day {
+      color: rgba(255, 255, 255, 0.65);
+      font-weight: 600;
+    }
+
+    .day-row .time {
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .today-row .day,
+    .today-row .time {
+      color: #4ade80;
+    }
+
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-card h3 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .contact-icon-wrap {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      background: var(--blue-pale);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .contact-item h5 {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 3px;
+    }
+
+    .contact-item p {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .contact-item a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .reviews-section {
+      background: var(--blue-dark);
+      padding: 90px 8%;
+    }
+
+    .reviews-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .big-num {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .big-stars {
+      color: #FFC107;
+      font-size: 1.5rem;
+      display: block;
+    }
+
+    .big-count {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.85rem;
+    }
+
+    .big-rating {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .review-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 26px;
+      transition: background .2s, border-color .2s;
+    }
+
+    .review-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .review-stars {
+      color: #FFC107;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .review-text {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      margin-bottom: 18px;
+      font-style: italic;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .reviewer-av {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--white);
+    }
+
+    .reviewer-name {
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .reviewer-date {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.75rem;
+    }
+
+    footer {
+      background: #070f1e;
+      padding: 52px 8% 28px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      flex-wrap: wrap;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 24px;
+    }
+
+    .footer-brand p {
+      margin-top: 14px;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      max-width: 300px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .footer-links h5 {
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.45);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color .15s;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.78rem;
+    }
+
+    .scroll-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 46px;
+      height: 46px;
+      background: var(--blue);
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(21, 101, 192, 0.45);
+      opacity: 0;
+      transition: opacity .3s, transform .2s;
+      pointer-events: none;
+      z-index: 200;
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .scroll-top:hover {
+      transform: translateY(-3px);
+    }
+
+    .scroll-top svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--white);
+    }
+
+    /* VIRTUAL TOUR STYLES */
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes hotPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6), 0 4px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      60% {
+        box-shadow: 0 0 0 10px rgba(255, 255, 255, 0), 0 4px 20px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    @keyframes kenBurns {
+      0% {
+        transform: scale(1) translate(0, 0);
+      }
+
+      100% {
+        transform: scale(1.07) translate(-1.5%, -0.8%);
+      }
+    }
+
+    .hotspot-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: rgba(13, 71, 161, 0.75);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(6px);
+      color: white;
+      border-radius: 50px;
+      padding: 7px 16px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+      font-family: 'Nunito', sans-serif;
+      animation: hotPulse 2.2s ease-in-out infinite;
+      transition: background .2s, transform .15s;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    .hotspot-btn:hover {
+      background: rgba(21, 101, 192, 0.95);
+      transform: translate(-50%, -50%) scale(1.1) !important;
+      animation: none;
+    }
+
+    .nav-thumb {
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 8px 14px;
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all .2s;
+      flex-shrink: 0;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    .nav-thumb:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .nav-thumb.active {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(66, 165, 245, 0.8);
+      color: white;
+    }
+
+    #navStrip::-webkit-scrollbar {
+      display: none;
+    }
+
+    #sceneImg.img-loaded {
+      animation: kenBurns 14s ease-in-out infinite alternate;
+    }
+
+    /* ── HAMBURGER BUTTON ─────────────────────────────── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 42px;
+      height: 42px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      cursor: pointer;
+      padding: 0;
+      transition: background .2s;
+      flex-shrink: 0;
+    }
+
+    .hamburger:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .hamburger .bar {
+      width: 20px;
+      height: 2.5px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform .3s ease, opacity .3s ease, width .3s ease;
+      transform-origin: center;
+    }
+
+    /* X state */
+    .hamburger.open .bar:nth-child(1) {
+      transform: translateY(7.5px) rotate(45deg);
+    }
+
+    .hamburger.open .bar:nth-child(2) {
+      opacity: 0;
+      width: 0;
+    }
+
+    .hamburger.open .bar:nth-child(3) {
+      transform: translateY(-7.5px) rotate(-45deg);
+    }
+
+    /* ── MOBILE DRAWER ────────────────────────────────── */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: var(--blue-dark);
+      z-index: 99;
+      transform: translateY(-110%);
+      transition: transform .35s cubic-bezier(.4, 0, .2, 1), opacity .3s;
+      opacity: 0;
+      box-shadow: 0 16px 48px rgba(7, 15, 30, 0.55);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+      padding: 8px 0 16px;
+    }
+
+    .mobile-drawer.open {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .mobile-drawer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-drawer ul li a,
+    .mobile-drawer ul li button {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 24px;
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      transition: background .18s, color .18s;
+      text-align: left;
+    }
+
+    .mobile-drawer ul li a:hover,
+    .mobile-drawer ul li button:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+    }
+
+    .mobile-drawer ul li a .menu-icon,
+    .mobile-drawer ul li button .menu-icon {
+      width: 34px;
+      height: 34px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .mobile-drawer .drawer-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.07);
+      margin: 6px 24px;
+    }
+
+    .mobile-drawer .drawer-call {
+      margin: 10px 24px 0;
+      background: var(--white);
+      color: var(--blue-dark) !important;
+      border-radius: 12px !important;
+      font-weight: 800 !important;
+      justify-content: center !important;
+      padding: 13px 24px !important;
+    }
+
+    .mobile-drawer .drawer-call:hover {
+      background: #f0f4ff !important;
+      color: var(--blue-dark) !important;
+    }
+
+    /* Overlay behind drawer */
+    .drawer-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      top: 72px;
+      background: rgba(7, 15, 30, 0.5);
+      z-index: 98;
+      backdrop-filter: blur(2px);
+    }
+
+    .drawer-overlay.open {
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 60px 6%;
+        gap: 40px;
+      }
+
+      .info-two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+
+      .gallery-item:first-child {
+        grid-row: auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-call {
+        display: none;
+      }
+
+      .mobile-drawer {
+        display: block;
+      }
+
+      nav {
+        padding: 0 4%;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      .section,
+      .why-section,
+      .gallery-section,
+      .info-section,
+      .reviews-section {
+        padding: 60px 5%;
+      }
+
+      .hero {
+        padding: 50px 5%;
+      }
+
+      .hero-stats {
+        gap: 20px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        padding: 40px 5% 24px;
+      }
+
+      .footer-top {
+        flex-direction: column;
+      }
+
+      #tourViewer {
+        height: 300px !important;
+      }
+    }
+  </style>
+    <!-- Three.js — loaded upfront so it works when opened locally on Android -->
+    <script>
+    // Try loading Three.js from multiple sources
+    window.__threeLoaded = false;
+    function tryLoadThree(srcs, idx, cb) {
+      if (idx >= srcs.length) {
+        cb(new Error('All CDNs failed')); return;
+      }
+      const s = document.createElement('script');
+      s.src = srcs[idx];
+      s.onload = () => { window.__threeLoaded = true; cb(null); };
+      s.onerror = () => tryLoadThree(srcs, idx + 1, cb);
+      document.head.appendChild(s);
+    }
+    const THREE_SRCS = [
+      'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',
+      'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
+      'https://unpkg.com/three@0.128.0/build/three.min.js'
+    ];
+    tryLoadThree(THREE_SRCS, 0, function (err) {
+      if (err) {
+        window.__threeError = true;
+        console.warn('Three.js failed to load from all CDNs:', err);
+      }
+    });
+  </script>
+    <link rel='stylesheet'
+      href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'>
+  </head>
+
+  <body>
+
+    <nav>
+      <a href="#" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 28 28" fill="none">
+            <rect x="3" y="8" width="22" height="17" rx="3" fill="#1565C0" />
+            <path d="M8 8V6a6 6 0 0112 0v2" stroke="#1565C0" stroke-width="2.2"
+              stroke-linecap="round" />
+            <rect x="11" y="15" width="6" height="6" rx="1.5" fill="white" />
+          </svg>
+        </div>
+        <div><span>SHILTON</span><small>Super Store</small></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#hours">Hours</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <!-- <li><a href="#" onclick="openExplore(); return false;"
+          style="color:#42A5F5;background:rgba(66,165,245,0.12);border-radius:8px;"><i class='fa-solid fa-store'></i> Explore</a></li> -->
+      </ul>
+      <a class="nav-call" href="tel:07874330406"><i
+          class='fa-solid fa-phone'></i> Call Us</a>
+      <!-- Hamburger button (mobile only) -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu"
+        aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" role="navigation"
+      aria-label="Mobile menu">
+      <ul>
+        <li><a href="#categories" class="drawer-link"><span class="menu-icon"><i
+                class='fa-solid fa-cart-shopping'></i></span>Categories</a></li>
+        <li><a href="#gallery" class="drawer-link"><span class="menu-icon"><i
+                class='fa-solid fa-image'></i></span>Gallery</a></li>
+        <li><a href="#hours" class="drawer-link"><span class="menu-icon"><i
+                class='fa-regular fa-clock'></i></span>Store
+            Hours</a></li>
+        <li><a href="#reviews" class="drawer-link"><span class="menu-icon"><i
+                class='fa-solid fa-star'></i></span>Reviews</a></li>
+        <!-- <li>
+        <button onclick="closeDrawer(); openExplore();" class="drawer-link">
+          <span class="menu-icon"><i class='fa-solid fa-store'></i></span>3D Explore
+        </button>
+      </li> -->
+        <div class="drawer-divider"></div>
+        <li><a href="tel:07874330406" class="drawer-link drawer-call"><i
+              class='fa-solid fa-phone'></i> Call Us — +91 78743
+            30406</a></li>
+      </ul>
+    </div>
+    <!-- Backdrop -->
+    <div class="drawer-overlay" id="drawerOverlay"
+      onclick="closeDrawer()"></div>
+
+    <section class="hero">
+      <div class="hero-text">
+        <div class="hero-badge"><span class="dot"></span><span
+            id="openStatus">Now Open · Closes 11 PM</span></div>
+        <h1>Your Neighbourhood<span>Super Store</span></h1>
+        <p>From snacks to staples, groceries to daily essentials — everything
+          you need, all under one roof at Shilton
+          Store, Jitodia.</p>
+        <div class="hero-btns">
+          <a href="tel:07874330406" class="btn-primary"><i
+              class='fa-solid fa-phone'></i> Call to Order</a>
+          <a href="#hours" class="btn-secondary">View Hours ↓</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num">4.3 / 5</div>
+            <div class="stat-label">Google Rating</div>
+          </div>
+          <!-- <div class="stat">
+          <div class="stat-num">215+</div>
+          <div class="stat-label">Reviews</div>
+        </div> -->
+          <div class="stat">
+            <div class="stat-num">06 AM</div>
+            <div class="stat-label">Opens Daily</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <div class="store-avatar">SS</div>
+            <div>
+              <h3>Shilton Store</h3>
+              <p>Superstore · Jitodia, Anand</p>
+            </div>
+          </div>
+          <div class="rating-row">
+            <span class="stars">★★★★☆</span>
+            <span class="rating-text">4.3</span>
+            <span class="rating-sub">Based on Google Reviews</span>
+          </div>
+          <div class="info-rows">
+            <div class="info-row"><span class="info-icon"><i
+                  class='fa-solid fa-location-dot'></i></span>opp. 6 Hari
+              Kirtan Residency, nr. Swaminarayan Temple
+            </div>
+            <div class="info-row"><span class="info-icon"><i
+                  class='fa-regular fa-clock'></i></span><span>06:00 AM – 11:00
+                PM <span id="heroOpenBadge" class="open-badge"><span
+                    class="dot"></span>Open</span></span></div>
+            <div class="info-row"><span class="info-icon"><i
+                  class='fa-solid fa-phone'></i></span><a
+                href="tel:07874330406"
+                style="color:inherit;text-decoration:none">+91 78743
+                30406</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-wrap">
+      <div class="marquee">
+        <span class="marquee-item">Groceries</span><span
+          class="marquee-item">Snacks &amp; Chips</span><span
+          class="marquee-item">Beverages</span><span class="marquee-item">Daily
+          Essentials</span><span
+          class="marquee-item">Cereals &amp; Breakfast</span><span
+          class="marquee-item">Namkeen &amp; Farsan</span><span
+          class="marquee-item">Dry Fruits</span><span
+          class="marquee-item">Household Items</span><span
+          class="marquee-item">Confectionery</span><span
+          class="marquee-item">Stationery</span>
+        <span class="marquee-item">Groceries</span><span
+          class="marquee-item">Snacks &amp; Chips</span><span
+          class="marquee-item">Beverages</span><span class="marquee-item">Daily
+          Essentials</span><span
+          class="marquee-item">Cereals &amp; Breakfast</span><span
+          class="marquee-item">Namkeen &amp; Farsan</span><span
+          class="marquee-item">Dry Fruits</span><span
+          class="marquee-item">Household Items</span><span
+          class="marquee-item">Confectionery</span><span
+          class="marquee-item">Stationery</span>
+      </div>
+    </div>
+
+    <section class="section" id="categories">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Shop by Category</h2>
+      <p class="section-sub">These are categories of everyday essentials — all
+        under one roof at Shilton Store.</p>
+      <div class="categories-grid">
+        <div class="cat-card">
+          <div class="cat-icon-wrap"><svg viewBox="0 0 24 24">
+              <path
+                d="M12 2v10M8 6c0 0 1.5 1.5 4 1.5S16 6 16 6M10 12c0 3 2 5 2 8M14 12c0 3-2 5-2 8M7 20h10" />
+              <circle cx="12" cy="4" r="1.5" class="cat-filled" />
+            </svg></div>
+          <div class="cat-name">Agarbatti &amp; Pooja</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon-wrap"><svg viewBox="0 0 24 24">
+              <rect x="8" y="3" width="8" height="14" rx="4" />
+              <path
+                d="M12 17v4M9 21h6M4 8c1.5-1 3-1.5 4-1M20 8c-1.5-1-3-1.5-4-1M6 12c1-1 2.5-1.5 4-1.5M18 12c-1-1-2.5-1.5-4-1.5" />
+            </svg></div>
+          <div class="cat-name">Air Fresheners</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon-wrap"><svg viewBox="0 0 24 24">
+              <path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z" />
+              <circle cx="12" cy="9" r="2.5" />
+            </svg></div>
+          <div class="cat-name">Baby Accessories</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon-wrap"><svg viewBox="0 0 24 24">
+              <path d="M9 12c0 1.66 1.34 3 3 3s3-1.34 3-3" />
+              <path d="M12 3C7 3 3 7 3 12s4 9 9 9 9-4 9-9-4-9-9-9z" />
+              <path d="M8 9h.01M16 9h.01" />
+            </svg></div>
+          <div class="cat-name">Baby Care</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon-wrap"><svg viewBox="0 0 24 24">
+              <rect x="3" y="7" width="18" height="12" rx="3" />
+              <path d="M3 11h5l2-2h4l2 2h5M8 7V5a2 2 0 014 0v2" />
+            </svg></div>
+          <div class="cat-name">Diapers &amp; Wipes</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon-wrap"><svg viewBox="0 0 24 24">
+              <path d="M4 12c0-4 3.6-7 8-7s8 3 8 7" />
+              <rect x="2" y="12" width="20" height="5" rx="2" />
+              <path d="M6 17v2M10 17v2M14 17v2M18 17v2" />
+            </svg></div>
+          <div class="cat-name">Bakery Products</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon-wrap"><svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="4" />
+              <circle cx="8" cy="8" r="1" class="cat-filled" />
+              <circle cx="12" cy="8" r="1" class="cat-filled" />
+              <circle cx="16" cy="8" r="1" class="cat-filled" />
+              <circle cx="8" cy="12" r="1" class="cat-filled" />
+              <circle cx="12" cy="12" r="1" class="cat-filled" />
+              <circle cx="16" cy="12" r="1" class="cat-filled" />
+              <circle cx="8" cy="16" r="1" class="cat-filled" />
+              <circle cx="12" cy="16" r="1" class="cat-filled" />
+              <circle cx="16" cy="16" r="1" class="cat-filled" />
+            </svg></div>
+          <div class="cat-name">Biscuits</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon-wrap"><svg viewBox="0 0 24 24">
+              <rect x="7" y="2" width="10" height="16" rx="3" />
+              <path d="M10 2V1M14 2V1M7 10h10M9 18c0 2 1.34 3 3 3s3-1 3-3" />
+            </svg></div>
+          <div class="cat-name">Body Cream &amp; Care</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon-wrap"><svg viewBox="0 0 24 24">
+              <path d="M3 17h18l-2-8H5L3 17z" />
+              <path d="M7 9c0-2.5 1.5-5 5-5s5 2.5 5 5" />
+              <path d="M3 17v2a1 1 0 001 1h16a1 1 0 001-1v-2" />
+            </svg></div>
+          <div class="cat-name">Bread, Butter &amp; Cream</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon-wrap"><svg viewBox="0 0 24 24">
+              <path
+                d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+            </svg></div>
+          <div class="cat-name">Stationery</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon-wrap"><svg viewBox="0 0 24 24">
+              <path d="M8 2h8l2 6H6L8 2z" />
+              <rect x="5" y="8" width="14" height="13" rx="2" />
+              <path d="M9 14h6M12 11v6" />
+            </svg></div>
+          <div class="cat-name">Dairy Products</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon-wrap"><svg viewBox="0 0 24 24">
+              <path d="M9 3h6v5l2 3v9H7v-9l2-3V3z" />
+              <path d="M9 8h6" />
+              <path d="M6 20h12" />
+            </svg></div>
+          <div class="cat-name">Cleaning Products</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon-wrap"><svg viewBox="0 0 24 24">
+              <path
+                d="M5 10c0 0 2-3 7-3s7 3 7 3v2c0 4-3.1 7-7 7s-7-3-7-7v-2z" />
+              <path d="M19 10c1-1 2-3 2-5M12 7V3M8 4l1 3M16 4l-1 3" />
+            </svg></div>
+          <div class="cat-name">Spices &amp; Tea</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon-wrap"><svg viewBox="0 0 24 24">
+              <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 01-8 0" />
+            </svg></div>
+          <div class="cat-name">Groceries</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon-wrap"><svg viewBox="0 0 24 24">
+              <rect x="3" y="8" width="18" height="13" rx="2" />
+              <path
+                d="M3 11h18M8 11v10M13 11v10M18 8V6a2 2 0 00-2-2H8a2 2 0 00-2 2v2" />
+            </svg></div>
+          <div class="cat-name">Snacks &amp; Chocolates</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon-wrap"><svg viewBox="0 0 24 24">
+              <path d="M12 2a5 5 0 015 5c0 3-2 5-5 5s-5-2-5-5a5 5 0 015-5z" />
+              <path d="M12 12l-3 9h6l-3-9z" />
+              <path d="M9 21h6" />
+            </svg></div>
+          <div class="cat-name">Ice Creams &amp; Cold Drinks</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon-wrap"><svg viewBox="0 0 24 24">
+              <rect x="2" y="14" width="20" height="7" rx="2" />
+              <path d="M6 14v-3a6 6 0 0112 0v3" />
+              <path d="M12 3v3M9 5l1.5 2M15 5l-1.5 2" />
+            </svg></div>
+          <div class="cat-name">Ice Cream Cakes</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon-wrap"><svg viewBox="0 0 24 24">
+              <rect x="6" y="2" width="12" height="20" rx="3" />
+              <path
+                d="M6 8h12M9 5h6M10 13c0 1.1.9 2 2 2s2-.9 2-2-.9-2-2-2-2 .9-2 2z" />
+              <path d="M12 15v3" />
+            </svg></div>
+          <div class="cat-name">Detergent Products</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon-wrap"><svg viewBox="0 0 24 24">
+              <path d="M9 2h6l1 4H8L9 2z" />
+              <path d="M7 6v13a2 2 0 002 2h6a2 2 0 002-2V6" />
+              <path d="M10 10c0 1.1.9 2 2 2s2-.9 2-2" />
+            </svg></div>
+          <div class="cat-name">Cooking Oil</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon-wrap"><svg viewBox="0 0 24 24">
+              <path d="M17 2H7L5 7v1a7 7 0 007 7 7 7 0 007-7V7L17 2z" />
+              <line x1="12" y1="15" x2="12" y2="22" />
+              <line x1="8" y1="22" x2="16" y2="22" />
+              <path d="M5 7h14" />
+            </svg></div>
+          <div class="cat-name">Imported Beverages</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon-wrap"><svg viewBox="0 0 24 24">
+              <rect x="2" y="6" width="20" height="13" rx="3" />
+              <path d="M2 10h20M8 10v9M14 10v9M8 6V4a2 2 0 014 0v2M14 6V4" />
+            </svg></div>
+          <div class="cat-name">Imported Chocolates</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon-wrap"><svg viewBox="0 0 24 24">
+              <line x1="12" y1="2" x2="12" y2="14" />
+              <path d="M5 14h14l-2 7H7l-2-7z" />
+              <path d="M8 14v-2c0-1 1-2 4-2s4 1 4 2v2" />
+            </svg></div>
+          <div class="cat-name">Brooms &amp; Mops</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why-section">
+      <div class="section-label" style="color:var(--blue-mid)">Why Choose
+        Us</div>
+      <h2 class="section-title" style="color:white">Always Here for You</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,0.6)">Trusted by
+        families in Jitodia and Anand for quality
+        products and friendly service.</p>
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-icon"><i class='fa-regular fa-clock'></i></div>
+          <h4>Open Till 11 PM</h4>
+          <p>We stay open late every day so you never have to worry about
+            last-minute needs.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon"><i class='fa-solid fa-box-open'></i></div>
+          <h4>Wide Variety</h4>
+          <p>From Kellogg's cereals to local farsan — thousands of products
+            across all categories.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon"><i class='fa-solid fa-star'></i></div>
+          <h4>4.3 Google Rating</h4>
+          <p>Our happy customers vouch for our service quality and product
+            selection.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon"><i class='fa-solid fa-location-dot'></i></div>
+          <h4>Easy to Find</h4>
+          <p>Located opp. Hari Kirtan Residency, near Swaminarayan Temple — a
+            landmark location.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+      <div class="section-label">Inside the Store</div>
+      <h2 class="section-title">Take a Look Around</h2>
+      <p class="section-sub">Neatly organized shelves, well-lit aisles, and a
+        welcoming atmosphere.</p>
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="public/Main%20View.jpg"
+            class="gallery-inner" style="object-fit: cover;"
+            alt="Store Front">
+          <div class="gallery-overlay"><span>Store Front</span></div>
+        </div>
+        <div class="gallery-item"><img
+            src="public/Enter%20Side%20General%20Things.jpg"
+            class="gallery-inner"
+            style="object-fit: cover;" alt="General Items">
+          <div class="gallery-overlay"><span>General Items</span></div>
+        </div>
+        <div class="gallery-item"><img
+            src="public/Left%20Shelf%20and%20Left%20Side%20of%20Center%20Shelf.jpg"
+            class="gallery-inner" style="object-fit: cover;"
+            alt="Grocery Aisles">
+          <div class="gallery-overlay"><span>Grocery Aisles</span></div>
+        </div>
+        <div class="gallery-item"><img
+            src="public/RightShelf%20and%20Right%20Side%20of%20Center%20Shelf.jpg"
+            class="gallery-inner" style="object-fit: cover;" alt="Dry Goods">
+          <div class="gallery-overlay"><span>Dry Goods</span></div>
+        </div>
+        <div class="gallery-item"><img src="public/Cash%20Counter%20Area.jpg"
+            class="gallery-inner"
+            style="object-fit: cover;" alt="Checkout &amp; Confectionery">
+          <div class="gallery-overlay"><span>Checkout &amp;
+              Confectionery</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-section" id="hours">
+      <div class="info-two-col">
+        <div>
+          <div class="section-label">Store Hours</div>
+          <h2 class="section-title">When to Visit</h2>
+          <p class="section-sub" style="margin-bottom:32px">We're open all week
+            — including weekends and holidays.</p>
+          <div class="hours-card">
+            <h3><i class='fa-regular fa-clock'></i> Opening Hours</h3>
+            <div id="hoursTable"></div>
+            <script>
+            (function () {
+              const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+              const today = new Date().getDay(); // 0=Sun, 1=Mon … 6=Sat
+              const hoursTable = document.getElementById('hoursTable');
+              // Reorder so Monday is first (index 1), Sunday last
+              const ordered = [1, 2, 3, 4, 5, 6, 0];
+              ordered.forEach(function (d) {
+                const isToday = (d === today);
+                const row = document.createElement('div');
+                row.className = 'day-row' + (isToday ? ' today-row' : '');
+                row.innerHTML =
+                  '<span class="day">' + days[d] + (isToday ? ' <span style="font-size:0.68rem;background:rgba(74,222,128,0.18);border:1px solid rgba(74,222,128,0.4);border-radius:50px;padding:2px 8px;letter-spacing:1px;text-transform:uppercase;font-weight:800;">Today</span>' : '') + '</span>' +
+                  '<span class="time">06:00 AM – 11:00 PM</span>';
+                hoursTable.appendChild(row);
+              });
+            })();
+          </script>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">Find Us</div>
+          <h2 class="section-title">Contact &amp; Location</h2>
+          <p class="section-sub" style="margin-bottom:32px">We're always happy
+            to help. Reach out or visit us in person.
+          </p>
+          <div class="contact-card">
+            <div class="contact-item">
+              <div class="contact-icon-wrap"><i
+                  class='fa-solid fa-location-dot'></i></div>
+              <div>
+                <h5>Address</h5>
+                <p>opp. 6 Hari Kirtan Residency, nr. Swaminarayan Temple, Aagman
+                  Society, Jitodia, Anand, Gujarat 388001
+                </p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon-wrap"><i
+                  class='fa-solid fa-phone'></i></div>
+              <div>
+                <h5>Phone</h5>
+                <p><a href="tel:07874330406">+91 78743 30406</a></p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon-wrap"><i
+                  class='fa-solid fa-star'></i></div>
+              <div>
+                <h5>Google Rating</h5>
+                <p>4.3 / 5 </p>
+              </div>
+            </div>
+            <div
+              style="border-radius:16px;overflow:hidden;width:100%;margin-top:4px;box-shadow:0 4px 24px rgba(21,101,192,0.15);">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3685.4493401821564!2d72.955816!3d22.5248345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e4dbed4315ded%3A0xc4b3f4baf3c4ba65!2sSHILTON%20STORE!5e0!3m2!1sen!2sin!4v1773679167349!5m2!1sen!2sin"
+                width="100%" height="220" style="border:0;display:block;"
+                allowfullscreen loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews-section" id="reviews">
+      <div class="reviews-header">
+        <div>
+          <div class="section-label" style="color:var(--blue-mid)">Customer
+            Reviews</div>
+          <h2 class="section-title" style="color:white">What People Say</h2>
+        </div>
+        <div class="big-rating">
+          <div class="big-num">4.3</div>
+          <div><span class="big-stars">★★★★☆</span>
+            <div class="big-count">Based on Google reviews</div>
+          </div>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p
+            class="review-text">"Excellent Services.. Always have everything I need and the staff is very helpful."</p>
+          <div class="reviewer">
+            <div class="reviewer-av">R</div>
+            <div>
+              <div class="reviewer-name">Ansh Patel</div>
+              <div class="reviewer-date">Google Review</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p
+            class="review-text">"Nice pick-n-pay grocery store. Great variety of products at fair prices."</p>
+          <div class="reviewer">
+            <div class="reviewer-av">P</div>
+            <div>
+              <div class="reviewer-name">Priya Shah</div>
+              <div class="reviewer-date">Google Review</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Good store with wide selection. Very
+            convenient location near the temple. Will visit
+            again."</p>
+          <div class="reviewer">
+            <div class="reviewer-av">M</div>
+            <div>
+              <div class="reviewer-name">Darshan Patel</div>
+              <div class="reviewer-date">Google Review</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" style="padding:0">
+            <div class="logo-icon" style="background:rgba(255,255,255,0.08)">
+              <svg viewBox="0 0 28 28" fill="none">
+                <rect x="3" y="8" width="22" height="17" rx="3"
+                  fill="#1565C0" />
+                <path d="M8 8V6a6 6 0 0112 0v2" stroke="#1565C0"
+                  stroke-width="2.2" stroke-linecap="round" />
+                <rect x="11" y="15" width="6" height="6" rx="1.5"
+                  fill="white" />
+              </svg>
+            </div>
+            <div><span style="color:white">SHILTON</span><small
+                style="color:rgba(255,255,255,0.4)">Super Store</small>
+            </div>
+          </a>
+          <p>Your trusted neighbourhood superstore in Jitodia, Anand — stocked
+            with everything you need, every day of the
+            week.</p>
+        </div>
+        <div class="footer-links">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#hours">Store Hours</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:07874330406"><i class='fa-solid fa-phone'></i> +91
+                78743 30406</a></li>
+            <li><a href="https://maps.google.com/?q=Shilton+Store+Jitodia+Anand"
+                target="_blank"><i
+                  class='fa-solid fa-location-dot'></i> Get Directions</a>
+            </li>
+            <li><a href="https://www.google.com/maps/search/Shilton+Store+Anand"
+                target="_blank"><i
+                  class='fa-solid fa-star'></i> Leave a Review</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Shilton Store, Jitodia, Anand, Gujarat</span>
+        <span>Heartily ❤️ delivered by <a href="https://codeorbis.in"
+            target="_blank"
+            style="color:inherit;text-decoration:underline;text-underline-offset:2px;">CodeOrbis</a></span>
+      </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop"
+      onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 4l-8 8h5v8h6v-8h5z" />
+      </svg>
+    </button>
+
+    <!-- 3D RENDERED STORE MODAL -->
+    <div id="exploreModal"
+      style="display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,0.95);align-items:center;justify-content:center;">
+      <div
+        style="background:#0D47A1;border-radius:20px;width:96%;max-width:1040px;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,0.9);animation:modalIn .35s cubic-bezier(.34,1.56,.64,1);display:flex;flex-direction:column;max-height:96vh;">
+
+        <!-- Header -->
+        <div
+          style="display:flex;align-items:center;justify-content:space-between;padding:13px 20px;background:#0a3a8a;border-bottom:1px solid rgba(255,255,255,0.1);flex-shrink:0;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div
+              style="width:34px;height:34px;background:rgba(255,255,255,0.12);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;">
+              <i class='fa-solid fa-store'></i>
+            </div>
+            <div>
+              <div
+                style="color:white;font-family:'Rajdhani',sans-serif;font-size:1.15rem;font-weight:700;letter-spacing:.5px;">
+                Shilton Store — 3D Virtual Tour</div>
+              <div id="zoneDisplay"
+                style="color:rgba(255,255,255,0.45);font-size:0.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;">
+                🚪 Store Entrance</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div
+              style="color:rgba(255,255,255,0.35);font-size:0.62rem;font-weight:700;letter-spacing:1px;text-align:right;line-height:1.6;text-transform:uppercase;">
+              🖱 Drag · ⌨️ WASD</div>
+            <button onclick="closeExplore()"
+              style="background:rgba(255,255,255,0.1);border:none;color:white;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:0.95rem;display:flex;align-items:center;justify-content:center;">✕</button>
+          </div>
+        </div>
+
+        <!-- 3D Canvas -->
+        <div
+          style="position:relative;width:100%;flex:1;overflow:hidden;background:#1a0a2e;min-height:420px;">
+          <canvas id="storeCanvas"
+            style="width:100%;height:100%;display:block;cursor:grab;touch-action:none;"
+            tabindex="0"></canvas>
+
+          <!-- Loading -->
+          <div id="loadScreen"
+            style="position:absolute;inset:0;background:linear-gradient(135deg,#0D47A1,#1a0a4e);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20;transition:opacity .6s;">
+            <div
+              style="font-size:3rem;margin-bottom:14px;animation:floatStore 1.3s ease-in-out infinite;">🏪</div>
+            <div
+              style="font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;letter-spacing:4px;color:white;margin-bottom:6px;">
+              SHILTON STORE</div>
+            <div id="loadProg"
+              style="font-size:0.7rem;color:rgba(255,255,255,0.5);letter-spacing:2px;margin-bottom:18px;">Rendering
+              store...</div>
+            <div
+              style="width:200px;height:4px;background:rgba(255,255,255,0.12);border-radius:4px;overflow:hidden;">
+              <div id="loadBar"
+                style="height:100%;background:linear-gradient(90deg,#42A5F5,#90CAF9);border-radius:4px;width:0%;transition:width .3s;">
+              </div>
+            </div>
+          </div>
+
+          <!-- Minimap -->
+          <div style="position:absolute;top:12px;right:12px;z-index:5;">
+            <canvas id="minimapCanvas" width="110" height="110"
+              style="border-radius:10px;border:1.5px solid rgba(255,255,255,0.18);display:block;"></canvas>
+          </div>
+
+          <!-- Mobile joystick -->
+          <div id="joyWrap"
+            style="position:absolute;bottom:16px;left:16px;z-index:10;display:none;">
+            <div id="joyBase"
+              style="width:82px;height:82px;background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.2);border-radius:50%;position:relative;touch-action:none;">
+              <div id="joyKnob"
+                style="width:34px;height:34px;background:rgba(255,255,255,0.4);border-radius:50%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Teleport tabs -->
+        <div id="sectionTabs"
+          style="padding:10px 14px;background:#0a3a8a;border-top:1px solid rgba(255,255,255,0.07);display:flex;gap:7px;overflow-x:auto;flex-shrink:0;scrollbar-width:none;">
+        </div>
+
+        <!-- Footer -->
+        <div
+          style="padding:10px 20px;background:#071f50;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;flex-shrink:0;">
+          <div style="color:rgba(255,255,255,0.35);font-size:0.68rem;"><i
+              class='fa-solid fa-location-dot'></i> opp. 6
+            Hari Kirtan Residency, Jitodia, Anand,
+            Gujarat</div>
+          <a href="https://maps.google.com/?q=Shilton+Store+Jitodia+Anand"
+            target="_blank"
+            style="color:#42A5F5;font-size:0.72rem;font-weight:700;text-decoration:none;">Open
+            in Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <style>
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: scale(.88) translateY(22px)
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0)
+      }
+    }
+
+    @keyframes floatStore {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-12px)
+      }
+    }
+
+    @keyframes dotBounce {
+
+      0%,
+      80%,
+      100% {
+        transform: translateY(0);
+        opacity: .4
+      }
+
+      40% {
+        transform: translateY(-8px);
+        opacity: 1
+      }
+    }
+
+    .stab {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9px;
+      padding: 7px 13px;
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all .2s;
+      font-family: 'Nunito', sans-serif;
+      flex-shrink: 0;
+    }
+
+    .stab:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: white;
+    }
+
+    .stab.active {
+      background: rgba(66, 165, 245, 0.22);
+      border-color: rgba(66, 165, 245, 0.7);
+      color: white;
+    }
+
+    #sectionTabs::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+
+    <script>
+    // ═══════════════════════════════════════════════════════════════════
+    //  SHILTON STORE — HIGH QUALITY 3D RENDER
+    //  Game-style supermarket like the reference images:
+    //  • Proper perspective camera (like standing inside store)
+    //  • Rich warm lighting with multiple light sources
+    //  • Detailed shelf units with colorful product packaging
+    //  • Realistic floor reflections
+    //  • Drop-shadow ceiling with LED panels
+    //  • Blue metal shelves matching real store
+    //  • Ambient occlusion via layered geometry
+    // ═══════════════════════════════════════════════════════════════════
+
+    let storeScene = null;
+
+    function loadThreeJS(cb) {
+      if (typeof THREE !== 'undefined') { cb(); return; }
+      const srcs = [
+        'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',
+        'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'
+      ];
+      let i = 0;
+      function tryNext() {
+        if (i >= srcs.length) { cb(new Error('THREE load failed')); return; }
+        const s = document.createElement('script');
+        s.src = srcs[i++]; s.onload = () => cb(null); s.onerror = tryNext;
+        document.head.appendChild(s);
+      }
+      tryNext();
+    }
+
+    function openExplore() {
+      document.getElementById('exploreModal').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      if (!storeScene) {
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          loadThreeJS(err => {
+            if (err) { showError('No internet. Connect WiFi and retry.'); return; }
+            try { buildShiltonStore(); }
+            catch (e) { console.error(e); showError(e.message); }
+          });
+        }));
+      } else {
+        storeScene.resume();
+      }
+    }
+
+    function showError(msg) {
+      const ls = document.getElementById('loadScreen');
+      if (ls) ls.innerHTML = `<div style="text-align:center;color:white;padding:36px;max-width:300px"><div style="font-size:2.5rem;margin-bottom:12px">⚠️</div><div style="font-family:Rajdhani,sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:2px">LOAD ERROR</div><div style="font-size:0.78rem;opacity:0.6;margin-top:8px;line-height:1.6">${msg}</div><div style="margin-top:14px;font-size:0.75rem;opacity:0.5">Open in Chrome with internet connection</div></div>`;
+    }
+
+    function closeExplore() {
+      document.getElementById('exploreModal').style.display = 'none';
+      document.body.style.overflow = '';
+      if (storeScene) storeScene.pause();
+    }
+
+    document.getElementById('exploreModal').addEventListener('click', e => {
+      if (e.target === document.getElementById('exploreModal')) closeExplore();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeExplore(); closeDrawer(); }
+    });
+
+    // ═══════════════════════════════════════════════════════════════════
+    function buildShiltonStore() {
+      const canvas = document.getElementById('storeCanvas');
+      const cont = canvas.parentElement;
+      const CW = cont.clientWidth || 900;
+      const CH = cont.clientHeight || 500;
+      canvas.width = CW; canvas.height = CH;
+      canvas.style.width = CW + 'px';
+      canvas.style.height = CH + 'px';
+
+      // ── RENDERER ──────────────────────────────────────────────
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      renderer.setSize(CW, CH, false);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xfff0d8);
+      scene.fog = new THREE.FogExp2(0xffe8c0, 0.016);
+
+      // ── CAMERA ─────────────────────────────────────────────────
+      // Start at entrance, looking down the aisle between shelf1 and shelf2
+      const camera = new THREE.PerspectiveCamera(68, CW / CH, 0.05, 60);
+      camera.position.set(0, 1.65, 10.5);
+      let yaw = Math.PI, pitch = 0.07;
+
+      // ── TEXTURE FACTORY ───────────────────────────────────────
+      function mkTex(w, h, fn) {
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        fn(c.getContext('2d'), w, h);
+        const t = new THREE.CanvasTexture(c);
+        t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+        return t;
+      }
+
+      // Warm cream floor tile — exactly as in photos
+      const floorTex = mkTex(512, 512, (ctx, W, H) => {
+        ctx.fillStyle = '#ece8da'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(148,138,118,0.55)'; ctx.lineWidth = 2.8;
+        for (let i = 0; i <= 8; i++) {
+          ctx.beginPath(); ctx.moveTo(i * 64, 0); ctx.lineTo(i * 64, H); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, i * 64); ctx.lineTo(W, i * 64); ctx.stroke();
+        }
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+          const grd = ctx.createRadialGradient(c * 64 + 16, r * 64 + 14, 2, c * 64 + 32, r * 64 + 32, 42);
+          grd.addColorStop(0, 'rgba(255,252,240,0.25)'); grd.addColorStop(1, 'rgba(255,252,240,0)');
+          ctx.fillStyle = grd; ctx.fillRect(c * 64 + 1, r * 64 + 1, 62, 62);
+        }
+      });
+      floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping;
+      floorTex.repeat.set(8, 6);
+
+      // Cream drop-ceiling tile
+      const ceilTex = mkTex(256, 256, (ctx, W, H) => {
+        ctx.fillStyle = '#f0ece0'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(135,128,110,0.48)'; ctx.lineWidth = 2;
+        for (let i = 0; i <= 4; i++) {
+          ctx.beginPath(); ctx.moveTo(i * 64, 0); ctx.lineTo(i * 64, H); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, i * 64); ctx.lineTo(W, i * 64); ctx.stroke();
+        }
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+          ctx.strokeStyle = 'rgba(115,108,92,0.18)'; ctx.lineWidth = 1;
+          ctx.strokeRect(c * 64 + 5, r * 64 + 5, 53, 53);
+        }
+      });
+      ceilTex.wrapS = ceilTex.wrapT = THREE.RepeatWrapping;
+      ceilTex.repeat.set(5, 3);
+
+      // Blue shelf board (matches real store exactly)
+      const shelfTex = mkTex(256, 32, (ctx, W, H) => {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#2a7ee8'); g.addColorStop(0.45, '#1e6ad8'); g.addColorStop(1, '#1555b0');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(0,30,100,0.18)'; ctx.lineWidth = 1;
+        for (let y = 4; y < H; y += 4) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+        ctx.strokeStyle = 'rgba(100,160,255,0.4)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(0, 1); ctx.lineTo(W, 1); ctx.stroke();
+      });
+      shelfTex.wrapS = THREE.RepeatWrapping; shelfTex.repeat.set(4, 1);
+
+      // Shelf back panel — dark blue
+      const backTex = mkTex(128, 256, (ctx, W, H) => {
+        ctx.fillStyle = '#0c3580'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(30,80,200,0.12)'; ctx.lineWidth = 1;
+        for (let y = 8; y < H; y += 16) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      });
+
+      // ── MATERIALS ─────────────────────────────────────────────
+      const mFloor = new THREE.MeshLambertMaterial({ map: floorTex });
+      const mCeil = new THREE.MeshLambertMaterial({ map: ceilTex });
+      const mShelfB = new THREE.MeshLambertMaterial({ map: shelfTex });
+      const mBackP = new THREE.MeshLambertMaterial({ map: backTex });
+      const mWall = new THREE.MeshLambertMaterial({ color: 0xf2ede0 });
+      const mWallSd = new THREE.MeshLambertMaterial({ color: 0xe8e2d0 });
+      const mFrame = new THREE.MeshLambertMaterial({ color: 0x1650c0 });
+      const mGlass = new THREE.MeshLambertMaterial({ color: 0x88c4f0, transparent: true, opacity: 0.22 });
+      const mMetal = new THREE.MeshLambertMaterial({ color: 0xb8bcc4 });
+      const mMetDk = new THREE.MeshLambertMaterial({ color: 0x888c94 });
+      const mWhite = new THREE.MeshLambertMaterial({ color: 0xfafaf5 });
+      const mYellow = new THREE.MeshLambertMaterial({ color: 0xFFB300 });
+      const mDark = new THREE.MeshLambertMaterial({ color: 0x10101e });
+      const mSteel = new THREE.MeshLambertMaterial({ color: 0xb0b4b8 });
+      const mFridge = new THREE.MeshLambertMaterial({ color: 0xd8e4f2 });
+      const mFreeze = new THREE.MeshLambertMaterial({ color: 0xccd8e8 });
+      const mLED = new THREE.MeshLambertMaterial({ color: 0xfffce8, emissive: new THREE.Color(0xfff5c0), emissiveIntensity: 0.8 });
+      const mSign = new THREE.MeshLambertMaterial({ color: 0x1565C0, emissive: new THREE.Color(0x1030a0), emissiveIntensity: 0.3 });
+      const mShirt = new THREE.MeshLambertMaterial({ color: 0xf0eee2 });
+      const mSkin = new THREE.MeshLambertMaterial({ color: 0xc07848 });
+      const mHair = new THREE.MeshLambertMaterial({ color: 0x180a00 });
+      const mBlue = new THREE.MeshLambertMaterial({ color: 0x1565C0 });
+      const mBlueDk = new THREE.MeshLambertMaterial({ color: 0x0d3e90 });
+
+      // 16 vivid product colors
+      const PCOLS = [0xf44336, 0xff5722, 0xe91e63, 0x9c27b0, 0x3f51b5, 0x2196f3, 0x009688, 0x4caf50,
+        0x8bc34a, 0xffeb3b, 0xff9800, 0xff6f00, 0x795548, 0x00bcd4, 0xc62828, 0x6a1b9a];
+      const PMATS = PCOLS.map(c => new THREE.MeshLambertMaterial({ color: c }));
+      const ACOLS = [0xffcdd2, 0xffccbc, 0xfce4ec, 0xf3e5f5, 0xe8eaf6, 0xe3f2fd, 0xe0f2f1, 0xe8f5e9,
+        0xf9fbe7, 0xfffde7, 0xfff3e0, 0xfbe9e7, 0xefebe9, 0xe0f7fa, 0xffebee, 0xede7f6];
+      const AMATS = ACOLS.map(c => new THREE.MeshLambertMaterial({ color: c }));
+
+      // ── HELPERS ───────────────────────────────────────────────
+      function bx(w, h, d, mat, x, y, z, ry) {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+        m.position.set(x, y, z); if (ry) m.rotation.y = ry;
+        m.castShadow = true; m.receiveShadow = true; scene.add(m); return m;
+      }
+      function cy(rt, rb, h, sg, mat, x, y, z) {
+        const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, sg), mat);
+        m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; scene.add(m); return m;
+      }
+
+      // ══════════════════════════════════════════════════════════
+      //  STORE LAYOUT — EXACTLY 3 SHELF UNITS:
+      //
+      //   LEFT WALL:   Shelf 1 — single-sided wall shelving
+      //                (products face RIGHT only — toward aisle)
+      //
+      //   CENTER:      Shelf 2 — double-sided island unit
+      //                (products face both LEFT & RIGHT)
+      //                This runs down the middle of the store
+      //
+      //   RIGHT WALL:  Shelf 3 — single-sided wall shelving
+      //                (products face LEFT only — toward aisle)
+      //
+      //   Plus: Blue Star fridge + chest freezer (left side)
+      //         Checkout counter (front right)
+      //         Steel containers on floor (center)
+      // ══════════════════════════════════════════════════════════
+
+      const SW = 14, SD = 22, SH = 3.5;   // store: 14m wide, 22m deep, 3.5m tall
+
+      // ── ROOM ─────────────────────────────────────────────────
+      bx(SW, 0.04, SD, mFloor, 0, -0.02, 0);
+      bx(SW + 0.3, 0.1, SD + 0.3, mCeil, 0, SH, 0);
+      // Back wall
+      bx(SW, SH, 0.12, mWall, 0, SH / 2, -SD / 2);
+      // Left wall (cream, warm)
+      bx(0.12, SH, SD, mWallSd, -SW / 2, SH / 2, 0);
+      // Right wall
+      bx(0.12, SH, SD, mWallSd, SW / 2, SH / 2, 0);
+      // Front walls (flanking entrance gap)
+      bx(4.5, SH, 0.12, mWall, -4.75, SH / 2, SD / 2);
+      bx(4.5, SH, 0.12, mWall, 4.75, SH / 2, SD / 2);
+      bx(4.5, 0.38, 0.12, mWall, 0, SH - 0.19, SD / 2);
+
+      // Skirting boards
+      bx(SW, 0.1, 0.04, new THREE.MeshLambertMaterial({ color: 0xd8d0bc }), 0, 0.05, -SD / 2 + 0.06);
+      bx(SW, 0.1, 0.04, new THREE.MeshLambertMaterial({ color: 0xd8d0bc }), 0, 0.05, SD / 2 - 0.06);
+      bx(0.04, 0.1, SD, new THREE.MeshLambertMaterial({ color: 0xd8d0bc }), -SW / 2 + 0.06, 0.05, 0);
+      bx(0.04, 0.1, SD, new THREE.MeshLambertMaterial({ color: 0xd8d0bc }), SW / 2 - 0.06, 0.05, 0);
+
+      // ── GLASS ENTRANCE DOORS ─────────────────────────────────
+      [-1.1, 1.1].forEach(dx => {
+        bx(2.0, 3.4, 0.05, mGlass, dx, 1.7, SD / 2 - 0.03);
+        bx(0.07, 3.5, 0.07, mMetal, dx - 1.0, 1.7, SD / 2 + 0.01);
+        bx(0.07, 3.5, 0.07, mMetal, dx + 1.0, 1.7, SD / 2 + 0.01);
+        bx(2.14, 0.07, 0.07, mMetal, dx, 3.42, SD / 2 + 0.01);
+        bx(2.14, 0.07, 0.07, mMetal, dx, 0.02, SD / 2 + 0.01);
+        bx(0.05, 0.32, 0.08, mMetDk, dx + (dx > 0 ? -0.65 : 0.65), 1.6, SD / 2 + 0.07);
+      });
+      bx(4.6, 0.06, 0.10, mMetal, 0, 0.03, SD / 2);
+
+      // ── STORE SIGN ────────────────────────────────────────────
+      bx(4.8, 0.88, 0.1, mSign, 0, 3.16, SD / 2 - 0.08);
+      bx(4.4, 0.58, 0.08, mWhite, 0, 3.20, SD / 2 - 0.04);
+      bx(4.8, 0.08, 0.1, mYellow, 0, 2.74, SD / 2 - 0.08);
+
+      // ── LIGHTING ──────────────────────────────────────────────
+      scene.add(new THREE.AmbientLight(0xfff0d8, 0.6));
+
+      const sun = new THREE.DirectionalLight(0xffe8c0, 0.5);
+      sun.position.set(1, 8, 12); sun.castShadow = true;
+      sun.shadow.mapSize.set(1024, 1024);
+      sun.shadow.camera.left = -10; sun.shadow.camera.right = 10;
+      sun.shadow.camera.top = 10; sun.shadow.camera.bottom = -10;
+      scene.add(sun);
+
+      // LED ceiling panels — 2 rows × 4 panels (matches photo)
+      [[-4, 0], [4, 0]].forEach(([lx]) => {
+        [-8, -3, 2, 7].forEach(lz => {
+          bx(1.55, 0.055, 0.5, mLED, lx, SH - 0.04, lz);
+          const pl = new THREE.PointLight(0xfff5d8, 0.85, 12, 2);
+          pl.position.set(lx, SH - 0.38, lz); pl.castShadow = true;
+          pl.shadow.mapSize.set(256, 256); scene.add(pl);
+        });
+      });
+
+      // Fridge area cold light
+      const fridgeLight = new THREE.PointLight(0xb8d8ff, 0.55, 6);
+      fridgeLight.position.set(-5.5, 2, 3); scene.add(fridgeLight);
+
+      // ── CEILING FAN ───────────────────────────────────────────
+      function ceilingFan(fx, fz) {
+        cy(0.1, 0.1, 0.22, 14, new THREE.MeshLambertMaterial({ color: 0x282828 }), fx, SH - 0.11, fz);
+        cy(0.024, 0.024, 0.36, 8, mMetDk, fx, SH - 0.42, fz);
+        cy(0.1, 0.09, 0.055, 14, new THREE.MeshLambertMaterial({ color: 0x333333 }), fx, SH - 0.63, fz);
+        for (let i = 0; i < 3; i++) {
+          const a = i * (Math.PI * 2 / 3);
+          const bl = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.036, 0.14),
+            new THREE.MeshLambertMaterial({ color: 0x222222 }));
+          bl.position.set(fx + Math.cos(a) * 0.6, SH - 0.65, fz + Math.sin(a) * 0.6);
+          bl.rotation.y = a + 0.15; bl.castShadow = true; scene.add(bl);
+        }
+      }
+      ceilingFan(0, -1);    // center fan (visible in photo)
+      ceilingFan(0, -9);    // deeper in store
+
+      // ── AC UNIT (right side back wall) ───────────────────────
+      bx(1.65, 0.4, 0.24, new THREE.MeshLambertMaterial({ color: 0xdce8f0 }), SW / 2 - 0.15, SH - 0.24, -5);
+      bx(1.55, 0.065, 0.17, new THREE.MeshLambertMaterial({ color: 0xaab8c8 }), SW / 2 - 0.15, SH - 0.48, -5);
+      for (let i = 0; i < 5; i++) bx(1.45, 0.022, 0.1, new THREE.MeshLambertMaterial({ color: 0xa0a8b4 }), SW / 2 - 0.15, SH - 0.41 + i * 0.04, -5);
+
+      // ══════════════════════════════════════════════════════════
+      //  SHELF BUILDERS
+      // ══════════════════════════════════════════════════════════
+
+      // ── SINGLE-SIDED SHELF (wall unit) ───────────────────────
+      // Products on ONE face only (facing inward toward aisle)
+      function wallShelf(cx, cz, ry, rows, cols, coff) {
+        const g = new THREE.Group();
+        const UW = 2.5, UD = 0.55, UH = 3.1;
+        const rowH = UH / (rows + 0.22);
+
+        // Back panel (against wall)
+        const bp = new THREE.Mesh(new THREE.BoxGeometry(UW, UH, 0.06), mBackP);
+        bp.position.set(0, UH / 2, -UD / 2 + 0.03); bp.receiveShadow = true; g.add(bp);
+
+        // Side uprights
+        [-UW / 2, UW / 2].forEach(sx => {
+          const u = new THREE.Mesh(new THREE.BoxGeometry(0.06, UH, UD), mFrame);
+          u.position.set(sx, UH / 2, 0); u.castShadow = true; g.add(u);
+        });
+
+        for (let r = 0; r < rows; r++) {
+          const sy = (r + 0.38) * rowH + 0.04;
+          // Shelf board
+          const brd = new THREE.Mesh(new THREE.BoxGeometry(UW, 0.062, UD), mShelfB);
+          brd.position.set(0, sy, 0); brd.receiveShadow = true; g.add(brd);
+          // Front lip highlight
+          const lip = new THREE.Mesh(new THREE.BoxGeometry(UW, 0.028, 0.028),
+            new THREE.MeshLambertMaterial({ color: 0x3a8af8 }));
+          lip.position.set(0, sy, UD / 2 + 0.014); g.add(lip);
+
+          for (let c = 0; c < cols; c++) {
+            const ci = (coff + r * cols + c) % 16;
+            const pw = 0.3, ph = rowH * 0.8, pd = 0.22;
+            const px = -UW / 2 + 0.2 + c * (UW - 0.36) / (cols - 1 || 1);
+            const py = sy + 0.062 / 2 + ph / 2;
+            const pz = -UD / 2 + pd / 2 + 0.04;
+
+            const prod = new THREE.Mesh(new THREE.BoxGeometry(pw, ph, pd), PMATS[ci]);
+            prod.position.set(px, py, pz); prod.castShadow = true; g.add(prod);
+            // Accent stripe top
+            const st = new THREE.Mesh(new THREE.BoxGeometry(pw, ph * 0.22, pd + 0.003), AMATS[ci]);
+            st.position.set(px, py + ph * 0.39, pz); g.add(st);
+            // White label bottom
+            const lb = new THREE.Mesh(new THREE.BoxGeometry(pw, ph * 0.16, pd + 0.003), mWhite);
+            lb.position.set(px, py - ph * 0.41, pz); g.add(lb);
+            // Hanging overhang bag (every 2nd product)
+            if (r >= 1 && c % 2 === 0) {
+              const hang = new THREE.Mesh(new THREE.BoxGeometry(pw * 0.85, ph * 0.65, 0.12),
+                PMATS[(ci + 5) % 16]);
+              hang.position.set(px, py - ph * 0.05, pz - pd / 2 - 0.04);
+              hang.rotation.x = -0.18; g.add(hang);
+            }
+          }
+          // Pile on top of topmost shelf
+          if (r === rows - 1) {
+            for (let c = 0; c < Math.floor(cols * 0.75); c++) {
+              const ci2 = (coff + c * 3) % 16;
+              const p2 = new THREE.Mesh(new THREE.BoxGeometry(0.28, rowH * 0.58, 0.22), PMATS[ci2]);
+              p2.position.set(-UW / 2 + 0.22 + c * (UW - 0.32) / (cols || 1), sy + rowH * 0.52, 0);
+              g.add(p2);
+            }
+          }
+        }
+        // Top cap
+        const tc = new THREE.Mesh(new THREE.BoxGeometry(UW, 0.09, UD), mFrame);
+        tc.position.set(0, UH, 0); g.add(tc);
+        // Aisle sign
+        const as = new THREE.Mesh(new THREE.BoxGeometry(UW, 0.3, 0.06), mYellow);
+        as.position.set(0, UH + 0.17, 0); g.add(as);
+        const al = new THREE.Mesh(new THREE.BoxGeometry(UW - 0.12, 0.16, 0.07), mBlueDk);
+        al.position.set(0, UH + 0.17, 0); g.add(al);
+
+        g.position.set(cx, 0, cz); if (ry) g.rotation.y = ry;
+        g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+        scene.add(g);
+      }
+
+      // ── DOUBLE-SIDED SHELF (center island) ───────────────────
+      // Products on BOTH faces — the key feature of Shelf 2
+      function islandShelf(cx, cz, rows, cols, coffFront, coffBack) {
+        const g = new THREE.Group();
+        const UW = 2.5, UD = 1.1, UH = 2.8;  // wider depth to hold products on both sides
+        const rowH = UH / (rows + 0.22);
+
+        // Side uprights (run full depth)
+        [-UW / 2, UW / 2].forEach(sx => {
+          const u = new THREE.Mesh(new THREE.BoxGeometry(0.06, UH, UD), mFrame);
+          u.position.set(sx, UH / 2, 0); u.castShadow = true; g.add(u);
+        });
+
+        // Center spine (structural divider)
+        const spine = new THREE.Mesh(new THREE.BoxGeometry(UW, UH, 0.06), mBackP);
+        spine.position.set(0, UH / 2, 0); spine.receiveShadow = true; g.add(spine);
+
+        for (let r = 0; r < rows; r++) {
+          const sy = (r + 0.38) * rowH + 0.04;
+
+          // ── FRONT SHELF BOARD (faces one aisle) ─────────────
+          const brdF = new THREE.Mesh(new THREE.BoxGeometry(UW, 0.062, UD / 2 - 0.04), mShelfB);
+          brdF.position.set(0, sy, -(UD / 4 + 0.02)); brdF.receiveShadow = true; g.add(brdF);
+          const lipF = new THREE.Mesh(new THREE.BoxGeometry(UW, 0.028, 0.028),
+            new THREE.MeshLambertMaterial({ color: 0x3a8af8 }));
+          lipF.position.set(0, sy, -UD / 2 + 0.004); g.add(lipF);
+
+          // ── BACK SHELF BOARD (faces other aisle) ────────────
+          const brdB = new THREE.Mesh(new THREE.BoxGeometry(UW, 0.062, UD / 2 - 0.04), mShelfB);
+          brdB.position.set(0, sy, UD / 4 + 0.02); brdB.receiveShadow = true; g.add(brdB);
+          const lipB = new THREE.Mesh(new THREE.BoxGeometry(UW, 0.028, 0.028),
+            new THREE.MeshLambertMaterial({ color: 0x3a8af8 }));
+          lipB.position.set(0, sy, UD / 2 - 0.004); g.add(lipB);
+
+          // ── FRONT PRODUCTS ──────────────────────────────────
+          for (let c = 0; c < cols; c++) {
+            const ci = (coffFront + r * cols + c) % 16;
+            const pw = 0.3, ph = rowH * 0.78, pd = 0.22;
+            const px = -UW / 2 + 0.2 + c * (UW - 0.36) / (cols - 1 || 1);
+            const py = sy + 0.062 / 2 + ph / 2;
+            const pz = -UD / 2 + pd / 2 + 0.04;
+
+            const prod = new THREE.Mesh(new THREE.BoxGeometry(pw, ph, pd), PMATS[ci]);
+            prod.position.set(px, py, pz); prod.castShadow = true; g.add(prod);
+            const st = new THREE.Mesh(new THREE.BoxGeometry(pw, ph * 0.22, pd + 0.003), AMATS[ci]);
+            st.position.set(px, py + ph * 0.39, pz); g.add(st);
+            const lb = new THREE.Mesh(new THREE.BoxGeometry(pw, ph * 0.16, pd + 0.003), mWhite);
+            lb.position.set(px, py - ph * 0.41, pz); g.add(lb);
+            if (r >= 1 && c % 2 === 0) {
+              const hang = new THREE.Mesh(new THREE.BoxGeometry(pw * 0.85, ph * 0.65, 0.12), PMATS[(ci + 6) % 16]);
+              hang.position.set(px, py - ph * 0.05, pz - pd / 2 - 0.04);
+              hang.rotation.x = -0.18; g.add(hang);
+            }
+          }
+
+          // ── BACK PRODUCTS ───────────────────────────────────
+          for (let c = 0; c < cols; c++) {
+            const ci = (coffBack + r * cols + c) % 16;
+            const pw = 0.3, ph = rowH * 0.78, pd = 0.22;
+            const px = -UW / 2 + 0.2 + c * (UW - 0.36) / (cols - 1 || 1);
+            const py = sy + 0.062 / 2 + ph / 2;
+            const pz = UD / 2 - pd / 2 - 0.04;   // opposite face
+
+            const prod = new THREE.Mesh(new THREE.BoxGeometry(pw, ph, pd), PMATS[ci]);
+            prod.position.set(px, py, pz); prod.castShadow = true; g.add(prod);
+            const st = new THREE.Mesh(new THREE.BoxGeometry(pw, ph * 0.22, pd + 0.003), AMATS[ci]);
+            st.position.set(px, py + ph * 0.39, pz); g.add(st);
+            const lb = new THREE.Mesh(new THREE.BoxGeometry(pw, ph * 0.16, pd + 0.003), mWhite);
+            lb.position.set(px, py - ph * 0.41, pz); g.add(lb);
+            if (r >= 1 && c % 2 === 1) {
+              const hang = new THREE.Mesh(new THREE.BoxGeometry(pw * 0.85, ph * 0.65, 0.12), PMATS[(ci + 9) % 16]);
+              hang.position.set(px, py - ph * 0.05, pz + pd / 2 + 0.04);
+              hang.rotation.x = 0.18; g.add(hang);
+            }
+          }
+
+          // Pile on top (both faces)
+          if (r === rows - 1) {
+            for (let c = 0; c < Math.floor(cols * 0.7); c++) {
+              const ci2 = (coffFront + c * 4) % 16;
+              const p2 = new THREE.Mesh(new THREE.BoxGeometry(0.28, rowH * 0.56, 0.22), PMATS[ci2]);
+              p2.position.set(-UW / 2 + 0.22 + c * (UW - 0.32) / (cols || 1), sy + rowH * 0.5, -0.2);
+              g.add(p2);
+              const ci3 = (coffBack + c * 4 + 2) % 16;
+              const p3 = new THREE.Mesh(new THREE.BoxGeometry(0.28, rowH * 0.56, 0.22), PMATS[ci3]);
+              p3.position.set(-UW / 2 + 0.22 + c * (UW - 0.32) / (cols || 1), sy + rowH * 0.5, 0.2);
+              g.add(p3);
+            }
+          }
+        }
+        // Top cap
+        const tc = new THREE.Mesh(new THREE.BoxGeometry(UW, 0.09, UD), mFrame);
+        tc.position.set(0, UH, 0); g.add(tc);
+        // Aisle signs on both sides
+        [-0.3, 0.3].forEach(sz => {
+          const as = new THREE.Mesh(new THREE.BoxGeometry(UW, 0.3, 0.06), mYellow);
+          as.position.set(0, UH + 0.17, sz); g.add(as);
+          const al = new THREE.Mesh(new THREE.BoxGeometry(UW - 0.12, 0.16, 0.07), mBlueDk);
+          al.position.set(0, UH + 0.17, sz); g.add(al);
+        });
+
+        g.position.set(cx, 0, cz);
+        g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+        scene.add(g);
+      }
+
+      // ══════════════════════════════════════════════════════════
+      //  PLACE THE 3 SHELF UNITS
+      // ══════════════════════════════════════════════════════════
+
+      // ── SHELF 1: LEFT WALL — single-sided ─────────────────────
+      // Runs full length of store against left wall
+      // Products face RIGHT (toward center aisle)
+      for (let z = 9.0; z >= -9.5; z -= 2.6) {
+        wallShelf(-SW / 2 + 1.45, z, 0, 6, 5, 0);
+      }
+
+      // ── SHELF 2: CENTER ISLAND — double-sided ─────────────────
+      // Runs down the middle — products on BOTH sides
+      // Left face = aisle between shelf1 and shelf2
+      // Right face = aisle between shelf2 and shelf3
+      for (let z = 9.0; z >= -9.5; z -= 2.6) {
+        islandShelf(0, z, 5, 5, 3, 10);
+      }
+
+      // ── SHELF 3: RIGHT WALL — single-sided ────────────────────
+      // Runs full length against right wall
+      // Products face LEFT (toward center aisle)
+      for (let z = 9.0; z >= -9.5; z -= 2.6) {
+        wallShelf(SW / 2 - 1.45, z, Math.PI, 6, 5, 7);
+      }
+
+      // ══════════════════════════════════════════════════════════
+      //  FIXTURES
+      // ══════════════════════════════════════════════════════════
+
+      // ── BLUE STAR 3-DOOR FRIDGE (left side, near entrance) ────
+      (() => {
+        const g = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.BoxGeometry(3.3, 3.06, 0.88), mFridge);
+        body.position.set(0, 1.53, 0); g.add(body);
+        const bk = new THREE.Mesh(new THREE.BoxGeometry(3.1, 2.86, 0.05),
+          new THREE.MeshLambertMaterial({ color: 0x90c8f8, emissive: new THREE.Color(0x406090), emissiveIntensity: 0.5 }));
+        bk.position.set(0, 1.53, -0.4); g.add(bk);
+        for (let r = 0; r < 4; r++) {
+          const s = new THREE.Mesh(new THREE.BoxGeometry(3.05, 0.04, 0.76),
+            new THREE.MeshLambertMaterial({ color: 0x88b8d8 }));
+          s.position.set(0, 0.28 + r * 0.68, -0.07); g.add(s);
+        }
+        const dc = [0xc62828, 0x1b5e20, 0xf57c00, 0x1565c0, 0x7b1fa2, 0x006064, 0xbf360c, 0xc2185b];
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 8; c++) {
+          const iscan = c % 2 === 0;
+          const pm = new THREE.MeshLambertMaterial({ color: dc[(r * 8 + c) % 8] });
+          const itm = iscan
+            ? new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.058, 0.33, 8), pm)
+            : new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.30, 0.1), pm);
+          itm.position.set(-1.18 + c * 0.32, 0.18 + r * 0.70, -0.07); g.add(itm);
+        }
+        [-1.08, 0, 1.08].forEach((dx, di) => {
+          const door = new THREE.Mesh(new THREE.BoxGeometry(1.04, 2.85, 0.054), mGlass);
+          door.position.set(dx, 1.53, 0.43); g.add(door);
+          const fr = new THREE.Mesh(new THREE.BoxGeometry(1.08, 2.90, 0.038), mMetal);
+          fr.position.set(dx, 1.53, 0.45); g.add(fr);
+          if (di < 2) { const dv = new THREE.Mesh(new THREE.BoxGeometry(0.04, 2.90, 0.06), mMetal); dv.position.set(dx + 0.54, 1.53, 0.44); g.add(dv); }
+          const hdl = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.29, 0.08), mMetDk);
+          hdl.position.set(dx + (di === 2 ? -0.3 : 0.3), 1.48, 0.52); g.add(hdl);
+        });
+        const tb = new THREE.Mesh(new THREE.BoxGeometry(3.32, 0.3, 0.9), mWhite);
+        tb.position.set(0, 3.21, 0); g.add(tb);
+        const bsBlue = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.21, 0.05), mBlue);
+        bsBlue.position.set(-0.78, 3.21, 0.47); g.add(bsBlue);
+        const bsTxt = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.13, 0.06), mWhite);
+        bsTxt.position.set(0.1, 3.21, 0.48); g.add(bsTxt);
+        const led = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.05, 0.04),
+          new THREE.MeshLambertMaterial({ color: 0xd0eeff, emissive: new THREE.Color(0x80c0ff), emissiveIntensity: 0.7 }));
+        led.position.set(0, 0.09, 0.41); g.add(led);
+        const fl = new THREE.PointLight(0xb0d8ff, 0.75, 4); fl.position.set(0, 1.75, 0); g.add(fl);
+        g.position.set(-SW / 2 + 1.8, 0, 5.5);
+        g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+        scene.add(g);
+      })();
+
+      // ── CHEST FREEZER (next to fridge, against left wall) ─────
+      (() => {
+        const g = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.08, 1.16), mFreeze);
+        body.position.set(0, 0.54, 0); g.add(body);
+        const lid = new THREE.Mesh(new THREE.BoxGeometry(2.48, 0.06, 1.04),
+          new THREE.MeshLambertMaterial({ color: 0x88b8e0, transparent: true, opacity: 0.4 }));
+        lid.position.set(0, 1.11, 0); g.add(lid);
+        const lidFr = new THREE.Mesh(new THREE.BoxGeometry(2.52, 0.04, 1.08), mMetal);
+        lidFr.position.set(0, 1.14, 0); g.add(lidFr);
+        const front = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.18, 0.05), mMetal);
+        front.position.set(0, 0.92, 0.59); g.add(front);
+        const fl2 = new THREE.PointLight(0xa0e0ff, 0.38, 3); fl2.position.set(0, 0.75, 0); g.add(fl2);
+        g.position.set(-SW / 2 + 1.45, 0, 2.2);
+        g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+        scene.add(g);
+      })();
+
+      // ── STEEL CONTAINERS ON FLOOR (center aisle) ──────────────
+      [[0.30, 0.44], [0.24, 0.32], [0.33, 0.50], [0.21, 0.26], [0.27, 0.38], [0.19, 0.22]].forEach(([pr, ph], i) => {
+        const pot = cy(pr, pr * 0.87, ph, 16, mSteel, -0.6 + i * 0.28, ph / 2, 4.5 + Math.floor(i / 3) * 0.5);
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(pr, 0.012, 8, 16),
+          new THREE.MeshLambertMaterial({ color: 0x888c92 }));
+        rim.position.set(-0.6 + i * 0.28, ph, 4.5 + Math.floor(i / 3) * 0.5);
+        rim.rotation.x = Math.PI / 2; scene.add(rim);
+        cy(pr * 0.8, pr * 0.8, 0.04, 12, new THREE.MeshLambertMaterial({ color: 0xd0c090 }),
+          -0.6 + i * 0.28, ph - 0.01, 4.5 + Math.floor(i / 3) * 0.5);
+      });
+
+      // Weighing scale on floor
+      bx(0.40, 0.06, 0.30, new THREE.MeshLambertMaterial({ color: 0x808890 }), -0.35, 0.03, 5.4);
+      bx(0.36, 0.038, 0.26, new THREE.MeshLambertMaterial({ color: 0xa0a8b0 }), -0.35, 0.068, 5.4);
+      bx(0.18, 0.02, 0.10, new THREE.MeshLambertMaterial({ color: 0x202020 }), -0.35, 0.088, 5.4);
+
+      // ── CHECKOUT COUNTER (front right, vivid blue) ────────────
+      (() => {
+        const g = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.02, 1.04),
+          new THREE.MeshLambertMaterial({ color: 0x1a6ed8 }));
+        body.position.set(0, 0.51, 0); g.add(body);
+        const top = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.062, 1.08), mWhite);
+        top.position.set(0, 1.05, 0); g.add(top);
+        // Blue tray
+        const tray = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.068, 0.34),
+          new THREE.MeshLambertMaterial({ color: 0x2196f3 }));
+        tray.position.set(0.28, 1.086, 0.08); g.add(tray);
+        // POS monitor
+        const mb = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.042, 0.22), mDark);
+        mb.position.set(-0.38, 1.086, 0.08); g.add(mb);
+        const ms = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.32, 0.05), mDark);
+        ms.position.set(-0.38, 1.36, 0); ms.rotation.x = 0.2; g.add(ms);
+        const msc = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.28, 0.01),
+          new THREE.MeshLambertMaterial({ color: 0x1a4a9a, emissive: new THREE.Color(0x1040c0), emissiveIntensity: 0.5 }));
+        msc.position.set(-0.38, 1.36, -0.02); msc.rotation.x = 0.2; g.add(msc);
+        // Candy on counter
+        [0xe53935, 0x43a047, 0x1e88e5, 0xff6f00, 0x8e24aa].forEach((c2, i) => {
+          const cb = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.12, 0.12),
+            new THREE.MeshLambertMaterial({ color: c2 }));
+          cb.position.set(-0.5 + i * 0.15, 1.08, 0.26); g.add(cb);
+        });
+        // Owner — white checkered shirt, on phone
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.5, 0.2), mShirt);
+        torso.position.set(-0.95, 1.38, -0.42); g.add(torso);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.158, 12, 8), mSkin);
+        head.position.set(-0.95, 1.84, -0.42); g.add(head);
+        const hair = new THREE.Mesh(new THREE.SphereGeometry(0.165, 10, 8), mHair);
+        hair.scale.y = 0.47; hair.position.set(-0.95, 1.9, -0.41); g.add(hair);
+        const beard = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.09, 0.1),
+          new THREE.MeshLambertMaterial({ color: 0x5a3020 }));
+        beard.position.set(-0.95, 1.79, -0.34); g.add(beard);
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.36, 0.11), mShirt);
+        arm.rotation.z = -1.1; arm.rotation.x = -0.18;
+        arm.position.set(-0.68, 1.53, -0.42); g.add(arm);
+        const phone = new THREE.Mesh(new THREE.BoxGeometry(0.038, 0.13, 0.065), mDark);
+        phone.position.set(-0.8, 1.85, -0.36); g.add(phone);
+        g.position.set(SW / 2 - 1.3, 0, 9.2);
+        g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+        scene.add(g);
+      })();
+
+      // ── PLAYER CHARACTER (3rd Person) ───────────────────────────
+      const playerGroup = new THREE.Group();
+      playerGroup.position.set(0, 0, 10.5);
+      scene.add(playerGroup);
+
+      // Suited character styling
+      const mSuit = new THREE.MeshLambertMaterial({ color: 0x1f2937 }); // Dark grey suit
+      const mShirtWhite = new THREE.MeshLambertMaterial({ color: 0xffffff }); // White shirt
+      const mTie = new THREE.MeshLambertMaterial({ color: 0x1d4ed8 }); // Blue tie to match store
+      const mShoes = new THREE.MeshLambertMaterial({ color: 0x111111 }); // Black shoes
+      const mSkin2 = new THREE.MeshLambertMaterial({ color: 0xcaa692 }); // Skin tone
+
+      // Torso
+      const pTorso = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.55, 0.22), mSuit);
+      pTorso.position.y = 1.05; pTorso.castShadow = true; playerGroup.add(pTorso);
+      const pShirt = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.45, 0.05), mShirtWhite);
+      pShirt.position.set(0, 1.08, 0.1); pShirt.castShadow = true; playerGroup.add(pShirt);
+      const pTie = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.35, 0.02), mTie);
+      pTie.position.set(0, 1.08, 0.12); playerGroup.add(pTie);
+
+      // Head
+      const pHead = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.26, 0.22), mSkin2);
+      pHead.position.set(0, 1.48, 0); pHead.castShadow = true; playerGroup.add(pHead);
+      const pHair = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.06, 0.24), mHair);
+      pHair.position.set(0, 1.62, 0); playerGroup.add(pHair);
+
+      // Limbs
+      const pLegL = new THREE.Group(); pLegL.position.set(0.12, 0.78, 0); playerGroup.add(pLegL);
+      const mLegL = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.76, 0.16), mSuit);
+      mLegL.position.y = -0.38; mLegL.castShadow = true; pLegL.add(mLegL);
+      const mShoeL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.12, 0.24), mShoes);
+      mShoeL.position.set(0, -0.72, 0.04); mShoeL.castShadow = true; pLegL.add(mShoeL);
+
+      const pLegR = new THREE.Group(); pLegR.position.set(-0.12, 0.78, 0); playerGroup.add(pLegR);
+      const mLegR = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.76, 0.16), mSuit);
+      mLegR.position.y = -0.38; mLegR.castShadow = true; pLegR.add(mLegR);
+      const mShoeR = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.12, 0.24), mShoes);
+      mShoeR.position.set(0, -0.72, 0.04); mShoeR.castShadow = true; pLegR.add(mShoeR);
+
+      const pArmL = new THREE.Group(); pArmL.position.set(0.28, 1.25, 0); playerGroup.add(pArmL);
+      const mArmL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.55, 0.14), mSuit);
+      mArmL.position.y = -0.27; mArmL.castShadow = true; pArmL.add(mArmL);
+      const mHandL = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.15, 0.12), mSkin2);
+      mHandL.position.y = -0.62; mHandL.castShadow = true; pArmL.add(mHandL);
+
+      const pArmR = new THREE.Group(); pArmR.position.set(-0.28, 1.25, 0); playerGroup.add(pArmR);
+      const mArmR = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.55, 0.14), mSuit);
+      mArmR.position.y = -0.27; mArmR.castShadow = true; pArmR.add(mArmR);
+      const mHandR = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.15, 0.12), mSkin2);
+      mHandR.position.y = -0.62; mHandR.castShadow = true; pArmR.add(mHandR);
+
+      // ── ZONES ─────────────────────────────────────────────────
+      const ZONES = [
+        { name: '🚪 Entrance', x1: -3, x2: 3, z1: 9, z2: 12 },
+        { name: '🧾 Checkout Counter', x1: 4, x2: 7, z1: 7, z2: 10.5 },
+        { name: '❄️ Blue Star Fridge', x1: -7, x2: -3, z1: 3, z2: 7.5 },
+        { name: '🍦 Chest Freezer', x1: -7, x2: -3, z1: 0.5, z2: 3.5 },
+        { name: '🍪 Shelf 1 — Left Wall', x1: -7, x2: -4, z1: -10, z2: 9.5 },
+        { name: '🌾 Shelf 2 — Center Front', x1: -2, x2: 2, z1: -10, z2: 9.5 },
+        { name: '<i class='fa- solid fa - cart - shopping'></i> Shelf 3 — Right Wall', x1: 4, x2: 7, z1: -10, z2: 9.5 },
+      ];
+    function getZone(x, z) {
+      for (const zn of ZONES) if (x >= zn.x1 && x <= zn.x2 && z >= zn.z1 && z <= zn.z2) return zn.name;
+      return '<i class='fa - solid fa - store'></i> Main Aisle';
+    }
+
+    // ── TELEPORT TABS ─────────────────────────────────────────
+    const TELS = [
+      { label: '🚪 Entrance', x: 0, z: 10, y: Math.PI },
+      { label: '❄️ Fridge', x: -5, z: 5.5, y: 1.8 },
+      { label: '🧾 Checkout', x: 4.5, z: 9, y: 2.6 },
+      { label: '🍪 Left Shelf 1', x: -4.5, z: 0, y: -0.3 },
+      { label: '🔄 Center Shelf 2', x: 0, z: 0, y: Math.PI },
+      { label: '<i class='fa- solid fa - cart - shopping'></i> Right Shelf 3', x: 4.5, z: 0, y: 3.0 },
+      { label: '<i class='fa - solid fa - box - open'></i> Back of Store', x: 0, z: -8, y: 0.2 },
+      ];
+    const tabs = document.getElementById('sectionTabs');
+    tabs.innerHTML = '';
+    let playerYaw = Math.PI;
+    let targetYaw = Math.PI, targetPitch = 0.07;
+    TELS.forEach((tp, i) => {
+      const b = document.createElement('button'); b.className = 'stab'; b.textContent = tp.label;
+      b.onclick = () => {
+        playerGroup.position.set(tp.x, 0, tp.z);
+        yaw = tp.y; playerYaw = tp.y; pitch = 0.06;
+        targetYaw = yaw; targetPitch = pitch;
+        document.querySelectorAll('.stab').forEach(s => s.classList.remove('active'));
+        b.classList.add('active');
+      };
+      if (i === 0) b.classList.add('active');
+      tabs.appendChild(b);
+    });
+
+    // ── INPUT ─────────────────────────────────────────────────
+    const keys = {};
+    document.addEventListener('keydown', e => { keys[e.code] = true; });
+    document.addEventListener('keyup', e => { keys[e.code] = false; });
+    let md = false, lmx = 0, lmy = 0;
+    canvas.addEventListener('mousedown', e => { md = true; lmx = e.clientX; lmy = e.clientY; canvas.style.cursor = 'grabbing'; });
+    canvas.addEventListener('mouseup', () => { md = false; canvas.style.cursor = 'grab'; });
+    canvas.addEventListener('mouseleave', () => { md = false; });
+    canvas.addEventListener('mousemove', e => {
+      if (!md) return;
+      targetYaw -= (e.clientX - lmx) * 0.0038; targetPitch -= (e.clientY - lmy) * 0.003;
+      targetPitch = Math.max(-0.76, Math.min(0.72, targetPitch)); lmx = e.clientX; lmy = e.clientY;
+    });
+    let tL = { x: 0, y: 0 };
+    canvas.addEventListener('touchstart', e => { tL = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }, { passive: true });
+    canvas.addEventListener('touchmove', e => {
+      targetYaw -= (e.touches[0].clientX - tL.x) * 0.0046; targetPitch -= (e.touches[0].clientY - tL.y) * 0.003;
+      targetPitch = Math.max(-0.76, Math.min(0.72, targetPitch)); tL = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }, { passive: true });
+    const joyWrap = document.getElementById('joyWrap');
+    const joyKnob = document.getElementById('joyKnob');
+    let joyV = { x: 0, y: 0 };
+    if ('ontouchstart' in window) joyWrap.style.display = 'block';
+    const jb = document.getElementById('joyBase');
+    jb.addEventListener('touchstart', e => { e.preventDefault(); }, { passive: false });
+    jb.addEventListener('touchmove', e => {
+      e.preventDefault();
+      const r = jb.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      let dx = e.touches[0].clientX - cx, dy = e.touches[0].clientY - cy;
+      const len = Math.sqrt(dx * dx + dy * dy), maxR = r.width / 2 - 6;
+      if (len > maxR) { dx = dx / len * maxR; dy = dy / len * maxR; }
+      joyKnob.style.transform = `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`;
+      joyV = { x: dx / maxR, y: dy / maxR };
+    }, { passive: false });
+    ['touchend', 'touchcancel'].forEach(ev => jb.addEventListener(ev, () => {
+      joyV = { x: 0, y: 0 }; joyKnob.style.transform = 'translate(-50%,-50%)';
+    }));
+
+    // ── MINIMAP ───────────────────────────────────────────────
+    const mmc = document.getElementById('minimapCanvas');
+    const mmx = mmc.getContext('2d');
+    function drawMap() {
+      const mw = mmc.width, mh = mmc.height;
+      mmx.clearRect(0, 0, mw, mh);
+      mmx.fillStyle = 'rgba(8,24,64,0.92)'; mmx.fillRect(0, 0, mw, mh);
+      mmx.strokeStyle = 'rgba(255,255,255,0.2)'; mmx.lineWidth = 1.5; mmx.strokeRect(3, 3, mw - 6, mh - 6);
+      const tx = wx => (wx + 7) / 14 * mw, tz = wz => (11 - wz) / 22 * mh;
+      // Shelf 1 - left wall (single-sided, thin)
+      mmx.fillStyle = 'rgba(30,120,229,0.6)';
+      for (let z = 9; z >= -9.5; z -= 2.6) mmx.fillRect(tx(-SW / 2 + 0.7) - 2, tz(z) - 3, 10, 6);
+      // Shelf 2 - center island (double-sided, wider)
+      mmx.fillStyle = 'rgba(66,165,245,0.5)';
+      for (let z = 9; z >= -9.5; z -= 2.6) mmx.fillRect(tx(-0.6), tz(z) - 3, tx(0.6) - tx(-0.6) + 4, 6);
+      // Shelf 3 - right wall (single-sided, thin)
+      mmx.fillStyle = 'rgba(30,120,229,0.6)';
+      for (let z = 9; z >= -9.5; z -= 2.6) mmx.fillRect(tx(SW / 2 - 1.75) - 2, tz(z) - 3, 10, 6);
+      // Fridge
+      mmx.fillStyle = 'rgba(160,220,255,0.75)'; mmx.fillRect(tx(-SW / 2 + 0.5) - 1, tz(5.5) - 4, 14, 8);
+      // Freezer
+      mmx.fillStyle = 'rgba(160,220,255,0.5)'; mmx.fillRect(tx(-SW / 2 + 0.3) - 1, tz(2.2) - 3, 12, 6);
+      // Counter
+      mmx.fillStyle = 'rgba(255,193,7,0.8)'; mmx.fillRect(tx(SW / 2 - 2.1) - 4, tz(9.2) - 3, 10, 6);
+      // Player dot + direction
+      const px = tx(playerGroup.position.x), pz = tz(playerGroup.position.z);
+      mmx.fillStyle = '#FFB300'; mmx.beginPath(); mmx.arc(px, pz, 4.5, 0, Math.PI * 2); mmx.fill();
+      mmx.strokeStyle = '#FFB300'; mmx.lineWidth = 2;
+      mmx.beginPath(); mmx.moveTo(px, pz);
+      mmx.lineTo(px + Math.sin(playerYaw) * 11, pz - Math.cos(playerYaw) * 11); mmx.stroke();
+    }
+
+    // ── ANIMATION ─────────────────────────────────────────────
+    const SPD = 0.012, BX = [-SW / 2 + 0.3, SW / 2 - 0.3], BZ = [-SD / 2 + 0.5, SD / 2 - 0.3];
+    let animId = null, paused = false;
+    let velX = 0, velZ = 0;
+    function animate() {
+      if (paused) return;
+      animId = requestAnimationFrame(animate);
+
+      // Smooth camera rotation
+      yaw += (targetYaw - yaw) * 0.15;
+      pitch += (targetPitch - pitch) * 0.15;
+
+      let isMoving = false;
+
+      const fwd = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw));
+      const rgt = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
+
+      if (keys['KeyW'] || keys['ArrowUp']) { velX -= fwd.x * SPD; velZ -= fwd.z * SPD; }
+      if (keys['KeyS'] || keys['ArrowDown']) { velX += fwd.x * SPD; velZ += fwd.z * SPD; }
+      if (keys['KeyA'] || keys['ArrowLeft']) { velX -= rgt.x * SPD; velZ -= rgt.z * SPD; }
+      if (keys['KeyD'] || keys['ArrowRight']) { velX += rgt.x * SPD; velZ += rgt.z * SPD; }
+
+      if (joyV.x || joyV.y) {
+        velX -= fwd.x * joyV.y * SPD * 1.5; velZ -= fwd.z * joyV.y * SPD * 1.5;
+        velX += rgt.x * joyV.x * SPD * 1.5; velZ += rgt.z * joyV.x * SPD * 1.5;
+      }
+
+      velX *= 0.82;
+      velZ *= 0.82;
+
+      const speed = Math.sqrt(velX * velX + velZ * velZ);
+      if (speed > 0.005) {
+        isMoving = true;
+        playerGroup.position.x += velX;
+        playerGroup.position.z += velZ;
+        playerYaw = Math.atan2(velX, velZ);
+      }
+
+      playerGroup.position.x = Math.max(BX[0], Math.min(BX[1], playerGroup.position.x));
+      playerGroup.position.z = Math.max(BZ[0], Math.min(BZ[1], playerGroup.position.z));
+
+      // Smoothly rotate player model
+      const targetQ = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), playerYaw);
+      playerGroup.quaternion.slerp(targetQ, 0.15);
+
+      // Animate limbs
+      if (isMoving) {
+        const t = Date.now() * 0.012;
+        pLegL.rotation.x = Math.sin(t) * 0.6;
+        pLegR.rotation.x = -Math.sin(t) * 0.6;
+        pArmL.rotation.x = -Math.sin(t) * 0.4;
+        pArmR.rotation.x = Math.sin(t) * 0.4;
+      } else {
+        pLegL.rotation.x *= 0.8; pLegR.rotation.x *= 0.8;
+        pArmL.rotation.x *= 0.8; pArmR.rotation.x *= 0.8;
+      }
+
+      // 3rd Person Camera trailing
+      const camDist = 2.8;
+      const camHeight = 1.6 + Math.sin(pitch) * 1.6;
+      const cx = playerGroup.position.x - Math.sin(yaw) * camDist * Math.cos(pitch);
+      const cz = playerGroup.position.z - Math.cos(yaw) * camDist * Math.cos(pitch);
+
+      camera.position.set(cx, playerGroup.position.y + camHeight, cz);
+      camera.lookAt(playerGroup.position.x, playerGroup.position.y + 1.2, playerGroup.position.z);
+
+      document.getElementById('zoneDisplay').textContent = getZone(playerGroup.position.x, playerGroup.position.z);
+      drawMap();
+      renderer.render(scene, camera);
+    }
+
+    // ── LOADING ───────────────────────────────────────────────
+    const steps = [
+      [8, 'Laying warm cream tiles...'],
+      [20, 'Painting walls...'],
+      [34, 'Building Shelf 1 — left wall...'],
+      [52, 'Building Shelf 2 — center island (both sides)...'],
+      [68, 'Building Shelf 3 — right wall...'],
+      [78, 'Installing Blue Star fridge...'],
+      [86, 'Placing steel containers & scale...'],
+      [92, 'Setting up checkout & lighting...'],
+      [98, 'Rendering shadows...'],
+      [100, 'Welcome to Shilton Store! 🏪']
+    ];
+    let si = 0;
+    const tick = setInterval(() => {
+      const lb = document.getElementById('loadBar'), lp = document.getElementById('loadProg');
+      if (!lb) { clearInterval(tick); return; }
+      if (si < steps.length) { lb.style.width = steps[si][0] + '%'; lp.textContent = steps[si][1]; si++; }
+      if (si >= steps.length) {
+        clearInterval(tick);
+        const ls = document.getElementById('loadScreen');
+        if (ls) {
+          ls.style.transition = 'opacity 0.55s'; ls.style.opacity = '0';
+          setTimeout(() => { if (ls) ls.style.display = 'none'; animate(); }, 580);
+        }
+      }
+    }, 220);
+
+    window.addEventListener('resize', () => {
+      const con = canvas.parentElement, nw = con.clientWidth || 900, nh = con.clientHeight || 500;
+      canvas.width = nw; canvas.height = nh; canvas.style.width = nw + 'px'; canvas.style.height = nh + 'px';
+      renderer.setSize(nw, nh, false); camera.aspect = nw / nh; camera.updateProjectionMatrix();
+    });
+
+    storeScene = { pause() { paused = true; cancelAnimationFrame(animId); }, resume() { if (paused) { paused = false; animate(); } } };
+    }
+
+
+    // ── SCROLL + HAMBURGER + HOURS + STATUS (page-level JS) ────
+    document.getElementById('scrollTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    window.addEventListener('scroll', () => document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 300));
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const drawerOverlay = document.getElementById('drawerOverlay');
+    function openDrawer() { hamburgerBtn.classList.add('open'); hamburgerBtn.setAttribute('aria-expanded', 'true'); mobileDrawer.classList.add('open'); drawerOverlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeDrawer() { hamburgerBtn.classList.remove('open'); hamburgerBtn.setAttribute('aria-expanded', 'false'); mobileDrawer.classList.remove('open'); drawerOverlay.classList.remove('open'); document.body.style.overflow = ''; }
+    hamburgerBtn.addEventListener('click', () => mobileDrawer.classList.contains('open') ? closeDrawer() : openDrawer());
+    document.querySelectorAll('.drawer-link').forEach(l => l.addEventListener('click', () => setTimeout(closeDrawer, 120)));
+    (function () {
+      const h = new Date().getHours(), isOpen = h >= 10 && h < 23;
+      const s = document.getElementById('openStatus'), b = document.getElementById('heroOpenBadge');
+      if (isOpen) { s.textContent = 'Now Open · Closes 11 PM'; b.innerHTML = '<span class="dot"></span>Open'; }
+      else { s.textContent = 'Currently Closed · Opens 06 AM'; b.innerHTML = '<span class="dot" style="background:#f87171"></span>Closed'; b.style.color = '#f87171'; }
+    })();
+  </script>
+  </body>
+
+</html>
