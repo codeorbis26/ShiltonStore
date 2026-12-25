@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.shilton.in/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://www.shilton.in/images/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shilton.in/images/web/main-view.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shilton.in/images/web/right-shelf.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shilton.in/images/web/fridge.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shilton.in/images/web/img-20260318-wa0023.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shilton.in/images/web/cash-counter.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shilton.in/images/web/left-shelf-last-corner.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shilton.in/images/web/rightshelf-and-right-side-of-center-shelf.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shilton.in/images/web/enter-side-general-things.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shilton.in/images/web/cash-counter-area.jpg</image:loc></image:image>
+  </url>
+</urlset>
